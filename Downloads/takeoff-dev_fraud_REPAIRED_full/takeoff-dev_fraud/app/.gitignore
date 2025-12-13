@@ -1,0 +1,19 @@
+# Fichiers temporaires et résultats
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Résultats de l'extraction
+results/
+*.log
+
+# Fichiers de test temporaires
+test_document_*.pdf
+test_document_*.png
+test_document_*.jpg
+
+# Variables d'environnement locales
+.env.local
+

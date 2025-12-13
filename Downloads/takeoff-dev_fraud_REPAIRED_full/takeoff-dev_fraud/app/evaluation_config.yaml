@@ -1,0 +1,102 @@
+# Configuration de l'évaluation Takeoff
+
+# Paramètres de conversion
+conversion:
+  dpi: 250  # Résolution DPI (250 = bon compromis qualité/vitesse, 300 pour production max qualité)
+  output_format: "png"
+  normalize: true  # Normaliser orientation EXIF et mode couleur (toujours true pour éviter les problèmes)
+  max_dimension: 3072  # Dimension maximale (3072 = bon compromis, 4096 pour production max qualité)
+  optimize_png: false  # Optimiser les PNG (false pour accélérer, l'optimisation n'affecte pas la qualité visuelle)
+  fast_mode: false  # Mode rapide désactivé - on privilégie la qualité pour des évaluations précises
+
+# Paramètres de contrôle qualité
+quality_control:
+  niveau_1:
+    min_resolution: [400, 300]  # Largeur x Hauteur minimale (assoupli pour permettre plus de documents exploitables)
+    min_sharpness_score: 30  # Score de netteté minimum (assoupli, les modèles peuvent compenser un léger flou)
+    min_contrast: 20  # Contraste minimum (assoupli, le preprocessing corrige automatiquement si < 30)
+  niveau_2:
+    use_llm: false  # ⚡ OPTIMISÉ : Désactivé pour accélérer (le niveau 1 suffit généralement)
+    model_for_check: "google/gemini-flash-1.5"  # Modèle léger pour contrôle qualité (non utilisé si use_llm=false)
+    confidence_threshold: 0.7
+
+# Paramètres d'évaluation
+evaluation:
+  campaigns:
+    - beko
+    - nathan
+
+  document_types:
+    - "Facture ou ticket de caisse"  # Phase 1 uniquement
+  
+  # Métriques à calculer
+  metrics:
+    - precision_globale
+    - precision_par_champ
+    - taux_completion
+    - taux_exploitabilite
+    - cout_par_document
+    - temps_par_document
+
+# Champs critiques pour l'évaluation (factures/tickets)
+champs_critiques:
+  - date_achat
+  - montant_total
+  - references_produits
+  - enseigne
+  - numero_facture
+
+# Pondération des champs (pour score pondéré)
+ponderations_champs:
+  date_achat: 1.5
+  montant_total: 2.0
+  references_produits: 2.0
+  enseigne: 1.0
+  numero_facture: 1.0
+  numero_serie: 0.5
+  autres: 1.0
+
+# Seuils de performance
+seuils:
+  precision_acceptable: 0.80
+  precision_excellente: 0.90
+  taux_completion_minimum: 0.85
+  cout_max_par_participation: 0.18  # 18 centimes
+
+# Règles de vérification humaine en production (sans ground truth)
+human_review_rules:
+  # Seuils de complétion par type de document
+  completion_thresholds:
+    code_barre:
+      min_completion_rate: 1.0  # 100% requis
+      required_fields: ["gencode"]
+    
+    facture:
+      min_completion_rate: 0.60  # 60% des champs obligatoires
+    
+    ticket:
+      min_completion_rate: 0.60
+    
+    carte_grise:
+      min_completion_rate: 0.70
+      required_fields: ["date_naissance", "prenom", "nom"]
+    
+    iban:
+      min_completion_rate: 1.0
+      required_fields: ["iban"]
+    
+    numero_serie:
+      min_completion_rate: 1.0
+      required_fields: ["numero_serie"]
+    
+    default:
+      min_completion_rate: 0.70  # 70% par défaut
+  
+  # Seuils généraux
+  general:
+    max_list_length: 50
+    max_duplications: 10
+    max_amount: 10000
+    min_field_length: 3
+    max_field_length: 200
+    date_max_age_years: 5

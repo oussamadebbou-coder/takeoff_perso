@@ -1,0 +1,171 @@
+{
+  "summary": {
+    "total_documents": 20,
+    "valid_documents": 20,
+    "suspicious_clusters": 2,
+    "isolated_documents": 6,
+    "processing_time_seconds": 1.56
+  },
+  "clusters": [
+    {
+      "cluster_id": 0,
+      "size": 7,
+      "similarity_score": 0.968,
+      "documents": [
+        "1B035C55B622C9A82F7CB766E31718D3.jpg",
+        "0B46FEF6D706CAA92A128A30E2C54B2B.jpg",
+        "2AE2EEE77C4F61804732961F11CE9DA9.jpg",
+        "666D80D62EB42D57E8344E35186C068E.jpg",
+        "1535E1233F6F53B02E76E9BEF2AE5FEF.jpg",
+        "23AD6290FEE51A2DA796CCCAFDE5E8E1.jpg",
+        "98A9F68673BAB7600BED8D0E22F72907.jpg"
+      ],
+      "hash_distances": [
+        [
+          0,
+          1,
+          3,
+          3,
+          1,
+          3,
+          2
+        ],
+        [
+          1,
+          0,
+          2,
+          4,
+          0,
+          2,
+          1
+        ],
+        [
+          3,
+          2,
+          0,
+          3,
+          2,
+          1,
+          1
+        ],
+        [
+          3,
+          4,
+          3,
+          0,
+          4,
+          3,
+          3
+        ],
+        [
+          1,
+          0,
+          2,
+          4,
+          0,
+          2,
+          1
+        ],
+        [
+          3,
+          2,
+          1,
+          3,
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          1,
+          3,
+          1,
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "cluster_id": 1,
+      "size": 7,
+      "similarity_score": 1.0,
+      "documents": [
+        "D850C8CF2DE7E6E240BD006743AEB3CF.jpg",
+        "A81AD25C4C8390CEE084EF32EDDE91E0.jpg",
+        "25804F6431AA2560167D8F9B3E20DFD6.jpg",
+        "F9160D33DD4A2C81377AE73AB7608236.jpg",
+        "21AA8062A3544AC473283ACA66AE465B.jpg",
+        "8FB9E83CCE9700CA1CB0762E60A481A1.jpg",
+        "F108B0747845E09D6A6478CA62003258.jpg"
+      ],
+      "hash_distances": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "processing_time": 1.558797836303711,
+  "hash_type_used": "dhash"
+}
